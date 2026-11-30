@@ -1,10 +1,10 @@
 # Hi, I'm Aman
 
-I'm a developer based in Ontario, Canada. I build backend, data, and AI systems for field operations: the software behind the permits, fibre, and crews that get a network built and connected. I care about systems people can trust, where every number is traceable and every automated decision can be explained.
+I'm a software developer based in Ontario, Canada. In my current role I build backend, data, and AI systems for field operations: the software behind the permits, fibre, and crews that get a network built and connected. I care about systems people can trust, where every number is traceable and every automated decision can be explained.
 
 ## ConstructionOps
 
-ConstructionOps is the operations platform I designed and built for a large fibre-to-the-home build program. Before it, progress lived in GIS exports and separate spreadsheets. Today, project managers, contractors, and executives run the build from one system.
+ConstructionOps is the operations platform I designed and built in my current role, for a large fibre-to-the-home build program. Before it, progress lived in GIS exports and separate spreadsheets. Today, project managers, contractors, and executives run the build from one system.
 
 **Data platform.** A nightly pipeline collects GIS data, permit trackers, and field test results from a vendor API, cleans them, and loads them into PostgreSQL and PostGIS. The system records each milestone (ready, assigned, built, and spliced) on the day it first happens, and logs reversals instead of overwriting history. Daily snapshots at program, area, and network level show real pace and trends, not just today's totals.
 
@@ -21,7 +21,7 @@ ConstructionOps is the operations platform I designed and built for a large fibr
 
 ## FieldKit
 
-[FieldKit](https://github.com/aman2175/FieldKit) is a dispatch system I'm building for field-service companies.
+[FieldKit](https://github.com/aman2175/FieldKit) is a dispatch system I'm building in my own time, for field-service companies.
 
 **The problem.** Dispatchers spend their day matching jobs to technicians by phone and spreadsheet. A wrong match means a second truck roll, a missed deadline means an SLA penalty, and two dispatchers can send two people to the same job.
 
@@ -49,7 +49,7 @@ The two projects solve two halves of the same problem. ConstructionOps knows whe
 
 ## Currently
 
-Building FieldKit one tested piece at a time, and learning French.
+Working full time as a software developer on ConstructionOps, building FieldKit one tested piece at a time, and learning French.
 
 ## Contact
 
