@@ -2,25 +2,22 @@
 
 **AI & Data Engineer** · Ottawa, Canada
 
-I design and operate production backend, data, and AI systems for field operations: the platforms that coordinate permits, schedules, and crews on large infrastructure programs. My focus is systems people can trust, where every figure is traceable to its source and every automated decision can be explained.
+I design and operate production backend, data, and AI systems for field operations. I build systems people can trust: every figure traceable to its source, every automated decision explainable.
 
 ## ConstructionOps
 
-The operations platform I designed, built, and run in production for a large fibre-to-the-home program. Project managers, contractors, and executives manage the build from a single source of truth. Because milestone history is preserved rather than overwritten, teams can see exactly where work is stalling and clear blockers earlier.
+The production platform I designed and run for a large fibre-to-the-home program. Project managers, contractors, and executives manage the build from one system.
 
-- **Data platform:** a nightly pipeline ingests GIS data, permit trackers, and vendor API test results into PostgreSQL and PostGIS. Milestones are stamped when first reached, reversals are logged, and daily snapshots measure delivery pace over time.
-- **Product:** build progress and dependencies, permit blockers, contractor delivery and SLA tracking, splicing, scheduling against plan, network testing, and automated executive reporting.
-- **AI analyst:** answers plain-English questions from live data through 18 domain tools. It runs on a read-only role restricted to approved views, behind a SQL whitelist and an answer guard that rejects any figure the tools did not return. A golden set of 23 verified questions measures accuracy.
-- **Security:** Microsoft sign-in with server-enforced role-based access, and a separate read-only database role for the AI layer.
-- **Deployment:** CI/CD to AWS (EC2 and RDS) with GitHub Actions, then migrated production to on-prem Linux: multi-stage Docker build, separate app and database servers, a locked nightly reload that restores traffic only after a health check, and nightly backups.
+- **Data:** nightly pipeline from GIS, permit trackers, and a vendor API into PostgreSQL and PostGIS, with milestone history preserved and daily pace snapshots.
+- **AI:** 18 domain tools on a read-only role, a SQL whitelist, an answer guard, and a 23-question evaluation set.
+- **Security:** Microsoft sign-in with server-enforced role-based access.
+- **Deployment:** GitHub Actions to AWS, then migrated to on-prem Linux with Docker, separate app and database servers, a locked nightly reload, and nightly backups.
 
 ## FieldKit
 
-A multi-tenant dispatch engine for field-service companies, built independently. A scoring engine ranks technicians on skill, shift, distance, workload, parts on hand, and SLA time remaining. Jobs that pass every safety check are assigned automatically; the rest go to an exception queue with the top three candidates and the reasoning behind each.
+A multi-tenant dispatch engine I am building independently. It scores technicians on skill, shift, distance, workload, parts, and SLA time, auto-assigns the safe jobs, and sends the rest to an exception queue with the reason.
 
-**Implemented:** PostgreSQL row-level security with tenant isolation tests, the scoring and auto-assignment policy, a Redis lock that prevents double dispatch, Alembic migrations, and pytest coverage throughout.
-
-ConstructionOps identifies where work is ready. FieldKit determines who should do it. Connecting the two is the next step.
+PostgreSQL row-level security with isolation tests, a Redis lock against double dispatch, Alembic migrations, and pytest.
 
 ## Skills
 
