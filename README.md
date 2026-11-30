@@ -4,7 +4,7 @@ I'm a software developer based in Ontario, Canada. In my current role I build ba
 
 ## ConstructionOps
 
-ConstructionOps is the operations platform I designed and built in my current role, for a large fibre-to-the-home build program. Before it, progress lived in GIS exports and separate spreadsheets. Today, project managers, contractors, and executives run the build from one system.
+ConstructionOps is the operations platform I designed and built in my current role, for a large fibre-to-the-home build program. Project managers, contractors, and executives run the build from one system, on a single source of truth. Because milestone history is recorded rather than overwritten, teams see where the build is actually stalling and clear blockers earlier, so the program moves faster.
 
 **Data platform.** A nightly pipeline collects GIS data, permit trackers, and field test results from a vendor API, cleans them, and loads them into PostgreSQL and PostGIS. The system records each milestone (ready, assigned, built, and spliced) on the day it first happens, and logs reversals instead of overwriting history. Daily snapshots at program, area, and network level show real pace and trends, not just today's totals.
 
