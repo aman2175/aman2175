@@ -1,56 +1,30 @@
 # Hi, I'm Aman
 
-Developer in Ontario, Canada, building backend, data, and AI systems for field operations:
-the permits, fibre, and crews that get a network built and connected.
+I'm a developer based in Ontario, Canada. I build backend, data, and AI systems for field operations: the software behind the permits, fibre, and crews that get a network built and connected. I care about systems people can trust, where every number is traceable and every automated decision can be explained.
 
-## ConstructionOps (work, private)
-Operations platform for a large fibre-to-the-home build program. It replaced GIS exports
-and tracker spreadsheets with one system for project managers, contractors, and executives.
+## ConstructionOps
 
-- **Data pipeline:** nightly ETL from GIS, permit trackers, and a field-test vendor API into
-  PostgreSQL/PostGIS, with system-stamped milestone dates (ready, assigned, built, spliced)
-  and daily snapshots for trends
-- **Modules:** fibre build analysis, permit blockers by authority, contractor delivery and
-  SLA, splicing analytics, scheduling against plan, network testing, and automated weekly reports
-- **AI assistant:** natural-language answers through 18 domain tools, a read-only database
-  role, a SQL whitelist, a numeric answer guard that flags any figure not in the data, and a
-  golden-set evaluation of 23 hand-verified questions
-- **Security:** Microsoft sign-in with role-based access enforced on the server
-- **Migration:** moved production from AWS (EC2, RDS) to on-prem Ubuntu VMs, using a
-  multi-stage Docker image, a `pg_dump` and restore, and nightly backups
+ConstructionOps is the operations platform I designed and built for a large fibre-to-the-home build program. Before it, progress lived in GIS exports and separate spreadsheets. Today, project managers, contractors, and executives run the build from one system.
 
-## [FieldKit](https://github.com/aman2175/FieldKit) (personal, in progress)
-Dispatch system for field-service companies. A scoring engine ranks technicians,
-safe jobs are auto-assigned, and only the exceptions reach a dispatcher.
+**Data platform.** A nightly pipeline collects GIS data, permit trackers, and field test results from a vendor API, cleans them, and loads them into PostgreSQL and PostGIS. The system records each milestone (ready, assigned, built, and spliced) on the day it first happens, and logs reversals instead of overwriting history. Daily snapshots at program, area, and network level show real pace and trends, not just today's totals.
 
-**Why it matters:** less dispatcher time per job, the right technician with the right part
-on the first visit, SLAs protected before they breach, and no two people sent to the same job.
+**Modules.** Fibre build progress and dependencies, permit blockers by authority, contractor delivery and SLA tracking, splicing progress, scheduling against plan, and network testing. Weekly management and funder reports are generated automatically from the same data.
 
-- **Built:** multi-tenant PostgreSQL with row-level security and an isolation test, a scoring
-  engine (skill, shift, distance, workload, parts on van, SLA), an auto-assign policy with an
-  exception queue, a Redis assign lock, Alembic migrations, and pytest throughout
-- **Next:** outbox events to Redpanda, dbt SLA metrics, an AI clerk that drafts jobs but never
-  assigns them, and Azure deployment with Terraform and CI
+**AI assistant.** Users ask questions in plain English and get answers grounded in live data. I built it so its numbers can be trusted:
+- it works through 18 domain-specific tools, not free-form database access
+- it connects with a read-only role and can only query approved views
+- a SQL whitelist blocks anything that isn't a safe read
+- an answer guard checks every figure against the real data and flags anything unsupported
+- a golden set of 23 hand-verified questions measures tool choice and answer accuracy
 
-**How they connect:** ConstructionOps knows where the network is ready to connect. FieldKit
-turns those points into jobs and decides who goes there. Completion times flow back into reporting.
+**Security and deployment.** Microsoft sign-in, with role-based access enforced on the server. I migrated the platform from AWS (EC2 and RDS) to on-prem Linux servers, using a multi-stage Docker build, a full database migration, a nightly data refresh, and nightly backups.
 
-```mermaid
-flowchart LR
-  A[ConstructionOps<br/>ready to connect] --> B[FieldKit<br/>new activation job]
-  B --> C[Scoring and auto-assign]
-  C --> D[Technician on site]
-  D -->|completed| A
-```
+## FieldKit
 
-## Stack
-**Backend and data:** Python · FastAPI · SQLAlchemy · Alembic · PostgreSQL · PostGIS · Redis · pandas
-**Frontend:** React · Chart.js
-**AI:** tool calling · evaluation · output validation · Ollama
-**Infrastructure:** Docker · Linux · Nginx · AWS · Azure
+[FieldKit](https://github.com/aman2175/FieldKit) is a dispatch system I'm building for field-service companies.
 
-## Currently
-Building FieldKit one tested slice at a time, and learning French.
+**The problem.** Dispatchers spend their day matching jobs to technicians by phone and spreadsheet. A wrong match means a second truck roll, a missed deadline means an SLA penalty, and two dispatchers can send two people to the same job.
 
-## Contact
-[LinkedIn](https://www.linkedin.com/in/amandeep-singh-0964621b1/) · aman2175217@gmail.com
+**The approach.** When a job comes in, a scoring engine ranks technicians by skill, shift, distance, workload, parts on the van, and time left on the SLA. If every safety check passes, the job is assigned automatically. Anything uncertain goes to an exception queue with the top three candidates, and every decision comes with a clear breakdown of why.
+
+**Built so far:
