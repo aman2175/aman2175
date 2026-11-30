@@ -12,7 +12,7 @@ The operations platform I designed, built, and run in production for a large fib
 - **Product:** build progress and dependencies, permit blockers, contractor delivery and SLA tracking, splicing, scheduling against plan, network testing, and automated executive reporting.
 - **AI analyst:** answers plain-English questions from live data through 18 domain tools. It runs on a read-only role restricted to approved views, behind a SQL whitelist and an answer guard that rejects any figure the tools did not return. A golden set of 23 verified questions measures accuracy.
 - **Security:** Microsoft sign-in with server-enforced role-based access, and a separate read-only database role for the AI layer.
-- **Deployment:** started on AWS (EC2 and RDS) with a GitHub Actions pipeline that deployed every push to main and failed the run on a bad health check. I then migrated production to on-prem Linux: a multi-stage Docker build (Node builds the frontend, a slim non-root Python image serves the app), application and database on separate servers, and the database moved with pg_dump and restore. A nightly job takes the API offline under a lock, reloads data in a one-off container, and restores traffic only after a health check passes. Nightly backups run automatically.
+- **Deployment:** CI/CD to AWS (EC2 and RDS) with GitHub Actions, then migrated production to on-prem Linux: multi-stage Docker build, separate app and database servers, a locked nightly reload that restores traffic only after a health check, and nightly backups.
 
 ## FieldKit
 
