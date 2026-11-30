@@ -1,6 +1,6 @@
 # Hi, I'm Aman
 
-I'm a software developer based in Ontario, Canada. In my current role I build backend, data, and AI systems for field operations: the software behind the permits, fibre, and crews that get a network built and connected. I care about systems people can trust, where every number is traceable and every automated decision can be explained.
+I'm a software developer based in Ontario, Canada. In my current role I build backend, data, and AI systems for field operations: the software behind the permits, schedules, and crews that get large infrastructure built and connected. I care about systems people can trust, where every number is traceable and every automated decision can be explained.
 
 ## ConstructionOps
 
@@ -8,7 +8,7 @@ ConstructionOps is the operations platform I designed and built in my current ro
 
 **Data platform.** A nightly pipeline collects GIS data, permit trackers, and field test results from a vendor API, cleans them, and loads them into PostgreSQL and PostGIS. The system records each milestone (ready, assigned, built, and spliced) on the day it first happens, and logs reversals instead of overwriting history. Daily snapshots at program, area, and network level show real pace and trends, not just today's totals.
 
-**Modules.** Fibre build progress and dependencies, permit blockers by authority, contractor delivery and SLA tracking, splicing progress, scheduling against plan, and network testing. Weekly management and funder reports are generated automatically from the same data.
+**Modules.** Build progress and dependencies, permit blockers by authority, contractor delivery and SLA tracking, splicing progress, scheduling against plan, and network testing. Weekly management and funder reports are generated automatically from the same data.
 
 **AI assistant.** Users ask questions in plain English and get answers grounded in live data. I built it so its numbers can be trusted:
 - it works through 18 domain-specific tools, not free-form database access
