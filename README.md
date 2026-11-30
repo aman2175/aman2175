@@ -20,11 +20,12 @@ A multi-tenant dispatch engine I am building independently. It scores technician
 PostgreSQL row-level security with isolation tests, a Redis lock against double dispatch, Alembic migrations, and pytest.
 
 ## Skills
-
-- **Backend:** Python, FastAPI, SQLAlchemy, Alembic, REST APIs
-- **Data:** PostgreSQL, PostGIS, pandas, ETL pipelines, Redis
-- **AI:** LLM tool calling, golden-set evaluation, output validation
-- **Frontend:** React, Chart.js
+- **Backend:** Python, FastAPI, Pydantic, SQLAlchemy, Alembic, REST APIs, JWT, pytest
+- **Data:** SQL, PostgreSQL, PostGIS, pandas, ETL pipelines, Redis, QGIS
+- **AI:** LLM tool calling, Ollama, golden-set evaluation, output validation, scikit-learn, MLflow
+- **Frontend:** JavaScript, React, Vite, Tailwind CSS, Leaflet, AG Grid, Chart.js
+- **Reporting:** Matplotlib, python-pptx, ReportLab
+- **Infrastructure:** Docker, Docker Compose, Linux, Nginx, Git, GitHub Actions, AWS (EC2, RDS, S3)
 - **Infrastructure:** Docker, Linux, Nginx, AWS, Azure, GitHub Actions
 
 ## Contact
